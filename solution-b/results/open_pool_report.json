@@ -1,0 +1,18 @@
+{
+  "path": "/work/open_pool/ntl_open_pool.parquet",
+  "text_column": "text",
+  "label_column": "model",
+  "rows_read": 245586,
+  "dropped_unmappable_label": 0,
+  "unmappable_label_examples": [],
+  "dropped_train_prompt_flag": 0,
+  "dropped_empty_text": 0,
+  "dropped_conflicting_labels": 0,
+  "dropped_duplicate_in_pool": 0,
+  "dropped_matches_test": "not checked - test.csv not available",
+  "dropped_near_copy_of_test": "not checked - test.csv not available",
+  "dropped_matches_train": 0,
+  "dropped_near_copy_of_train": 0,
+  "rows_kept": 245586,
+  "largest_over_smallest_class": 5.917433201927289
+}

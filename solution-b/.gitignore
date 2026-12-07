@@ -1,0 +1,14 @@
+# Competition data and the Open Pool are downloaded from Kaggle, never committed.
+data/
+*.csv.gz
+open_pool*/
+# Kaggle output
+submission.parquet
+# Large intermediate files: out-of-fold probability matrices (re-created by experiments.py)
+results/oof/
+__pycache__/
+# Files that map train.csv ids to their true labels (competition data, not redistributed).
+# experiments.py writes them again; figures.py and make_results.py read them.
+results/folds.csv
+results/oof_predictions.csv
+results/stylometric_features.csv

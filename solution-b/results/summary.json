@@ -1,0 +1,212 @@
+{
+  "final_name": "r5_open_pool",
+  "final_config": {
+    "name": "r5_open_pool",
+    "members": [
+      {
+        "features": "char_word",
+        "clf": "logreg",
+        "param": 3,
+        "class_weight": "balanced",
+        "stylo_weight": 0.1
+      }
+    ],
+    "weights": [
+      1.0
+    ],
+    "needs_open_pool": true,
+    "pool_rows": 100000
+  },
+  "final_scores": {
+    "ba_mean": 0.47823754789272027,
+    "ba_std": 0.019797322057501975,
+    "oof_ba": 0.4782351478995774,
+    "fold_scores": [
+      0.4666666666666667,
+      0.5074074074074074,
+      0.49629629629629624,
+      0.4578544061302682,
+      0.4629629629629629
+    ],
+    "fold_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "final_candidates": [
+    "r3_char_word",
+    "r4a_plus_stylo",
+    "r4b_lgbm_blend",
+    "r5_open_pool"
+  ],
+  "best_single_model": "r5_open_pool",
+  "best_single_scores": {
+    "ba_mean": 0.47823754789272027,
+    "ba_std": 0.019797322057501975,
+    "oof_ba": 0.4782351478995774,
+    "fold_scores": [
+      0.4666666666666667,
+      0.5074074074074074,
+      0.49629629629629624,
+      0.4578544061302682,
+      0.4629629629629629
+    ],
+    "fold_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "ensemble_candidate": "e_char_word",
+  "ensemble_kept": false,
+  "rung3_best_member": {
+    "features": "char_word",
+    "clf": "logreg",
+    "param": 3,
+    "class_weight": "balanced"
+  },
+  "rung4a_stylo_weight": 0.1,
+  "rung4b_lgbm_weight": 0.05,
+  "stylometric_features_all": [
+    "n_chars",
+    "n_words",
+    "n_lines",
+    "n_bullets",
+    "n_bold",
+    "n_headers",
+    "n_em_dash",
+    "n_en_dash",
+    "n_emoji",
+    "n_sentences",
+    "mean_sentence_words",
+    "n_question",
+    "n_exclaim",
+    "n_semicolon",
+    "n_colon",
+    "commas_per_word",
+    "n_parentheses",
+    "n_curly_quotes",
+    "n_straight_quotes",
+    "uppercase_share",
+    "mean_word_len",
+    "digit_share",
+    "stock_opening"
+  ],
+  "stylometric_features_dropped_zero_variance": [
+    "n_lines",
+    "n_bullets",
+    "n_bold",
+    "n_headers",
+    "n_emoji",
+    "stock_opening"
+  ],
+  "stylometric_features_used": [
+    "n_chars",
+    "n_words",
+    "n_em_dash",
+    "n_en_dash",
+    "n_sentences",
+    "mean_sentence_words",
+    "n_question",
+    "n_exclaim",
+    "n_semicolon",
+    "n_colon",
+    "commas_per_word",
+    "n_parentheses",
+    "n_curly_quotes",
+    "n_straight_quotes",
+    "uppercase_share",
+    "mean_word_len",
+    "digit_share"
+  ],
+  "zero_variance_same_in_every_training_fold": true,
+  "most_confused_pairs": [
+    {
+      "a": "gemini-3.7-flash",
+      "b": "gemini-3.8-flash",
+      "total": 111,
+      "a_predicted_as_b": 89,
+      "b_predicted_as_a": 22
+    },
+    {
+      "a": "claude-fable-5",
+      "b": "glm-5.3",
+      "total": 64,
+      "a_predicted_as_b": 30,
+      "b_predicted_as_a": 34
+    },
+    {
+      "a": "glm-5.3",
+      "b": "glm-5.3-flash",
+      "total": 59,
+      "a_predicted_as_b": 31,
+      "b_predicted_as_a": 28
+    }
+  ],
+  "mean_max_probability": {
+    "r0_majority": 1.0,
+    "r1_baseline": 0.0923,
+    "r2_raw_text": 0.1017,
+    "r3_char_word": 0.1579,
+    "r4a_plus_stylo": 0.2242,
+    "r4b_lgbm_blend": 0.1613,
+    "r5_open_pool": 0.4767,
+    "r6_ensemble": 0.1259,
+    "m_char": 0.1409,
+    "m_word": 0.1187,
+    "m_lgbm_stylo": 0.543
+  },
+  "labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "n_train_rows": 2699,
+  "validation": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42), groups=prompt_id; balanced accuracy",
+  "open_pool": {
+    "used": true,
+    "status": "ok",
+    "report": {
+      "path": "/work/open_pool/ntl_open_pool.parquet",
+      "text_column": "text",
+      "label_column": "model",
+      "rows_read": 245586,
+      "dropped_unmappable_label": 0,
+      "unmappable_label_examples": [],
+      "dropped_train_prompt_flag": 0,
+      "dropped_empty_text": 0,
+      "dropped_conflicting_labels": 0,
+      "dropped_duplicate_in_pool": 0,
+      "dropped_matches_test": "not checked - test.csv not available",
+      "dropped_near_copy_of_test": "not checked - test.csv not available",
+      "dropped_matches_train": 0,
+      "dropped_near_copy_of_train": 0,
+      "rows_kept": 245586,
+      "largest_over_smallest_class": 5.917433201927289
+    },
+    "rung5_pool_rows": 100000,
+    "folds_for_all": 1,
+    "vocab_rows": 60000
+  },
+  "runtime_minutes": 4.6
+}

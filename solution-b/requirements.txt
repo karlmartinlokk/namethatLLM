@@ -1,0 +1,8 @@
+# Pinned to the versions of the Docker image all results were produced with (Python 3.12).
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2
+lightgbm==4.6.0
+matplotlib==3.10.7
+pyarrow==22.0.0
