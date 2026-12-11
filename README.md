@@ -102,3 +102,7 @@ and the Open Pool in `open_pool/`, then run `experiments.py`, `figures.py` and `
 (Docker image and pinned versions included); `submit.py` makes the submission in an offline Kaggle notebook.
 
 The competition data and the Open Pool are not committed (`.gitignore`); download them from Kaggle.
+
+## Next steps
+
+Realistic easy improvements would come from using open pool data on the fine-tuned Qwen model, our Solution A. The current submission was trained on only official Kaggle data, since we only had the Kaggle free tier GPUs, which have quite strict limitations. Training the fine-tuned model on open pool data would've taken a predicted time of 3 days, which is well over the 9 hour single training session limit and the 30 hour weekly training limit Kaggle provides. Since the competition runs through January, one of us *could* buy the paid tier of Kaggle to let us train more and for longer, with hopes of achieving the initial optimistic goal of reaching top 2000 on the leaderboard.
